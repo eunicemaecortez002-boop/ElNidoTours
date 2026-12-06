@@ -153,14 +153,50 @@ $("resetMap").onclick=()=>{if(userMarker){userMarker.map=null;userMarker=null;} 
 $("myLocation").onclick=()=>{if(!map)return status("Map is not ready.");if(!navigator.geolocation)return status("Location unavailable.");status("Requesting location permission...");navigator.geolocation.getCurrentPosition(({coords})=>{if(userMarker)userMarker.map=null;const position={lat:coords.latitude,lng:coords.longitude};userMarker=new AdvancedMarkerElement({map,position,title:"Your location"});userMarker.append(new PinElement({background:"#4285f4",glyphText:"U",glyphColor:"#fff"}));infoWindow.close();map.panTo(position);map.setZoom(15);status("Your location is displayed. Reset to return to El Nido.");},()=>status("Location permission denied or unavailable."),{timeout:15000});};
 const dateInput=$("bookingForm").elements.date;
 const today=new Date();dateInput.min=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");
-$("bookingForm").onsubmit=e=>{e.preventDefault();const values=Object.fromEntries(new FormData(e.target));try{const list=JSON.parse(localStorage.getItem("elNidoDemoBookings")||"[]");list.push({tour:values.tour,date:values.date,guests:values.guests});localStorage.setItem("elNidoDemoBookings",JSON.stringify(list));e.target.reset();window.location.href="webpage/thankyou.html";}catch(err){$("bookingStatus").textContent="Unable to save the demo plan."; }};
+// Save booking
+$("bookingForm").onsubmit = function(event) {
+  event.preventDefault();
+
+  const form = event.target;
+  if (!form.reportValidity()) return;
+
+  const values = Object.fromEntries(new FormData(form));
+
+  if (!values.boat || !form.elements.terms?.checked) {
+    $("bookingStatus").textContent = "Select a boat and accept the terms to continue.";
+    return;
+  }
+
+  if (values.date < dateInput.min) {
+    $("bookingStatus").textContent = "Please select a valid tour date.";
+    return;
+  }
+
+  try {
+    const bookings = JSON.parse(localStorage.getItem("elNidoDemoBookings") || "[]");
+
+    bookings.push({
+      tour: values.tour,
+      boat: values.boat,
+      date: values.date,
+      guests: values.guests
+    });
+
+    localStorage.setItem("elNidoDemoBookings", JSON.stringify(bookings));
+    form.reset();
+    window.location.href = "webpage/thankyou.html";
+  } catch (error) {
+    console.error(error);
+    $("bookingStatus").textContent = "Unable to save your booking. Please try again.";
+  }
+};
 async function start(){
   try{const response=await fetch("destinations.json");if(!response.ok)throw Error("JSON not found");destinations=await response.json();
     for(const t of ["all","A","B","C","D"]){const b=document.createElement("button");b.textContent=t==="all"?"All Tours":"Tour "+t;b.dataset.tour=t;b.onclick=()=>{renderCards(t);filterMap(t);};$("tourFilters").append(b);}
     renderCards();$("galleryList").replaceChildren(...destinations.map(d=>card(d,true)));
     if(!API_KEY || API_KEY==="YOUR_API_KEY"){status("Add your Google Maps API key in script.js to display the map.");return;}
     const script=document.createElement("script");script.src="https://maps.googleapis.com/maps/api/js?key="+encodeURIComponent(API_KEY)+"&callback=initMap&loading=async&v=weekly";script.async=true;script.onerror=()=>status("Unable to load Google Maps.");document.head.append(script);
-  }catch(e){console.error(e);status("Unable to load destinations.json. Open with Live Server.");}
+  }catch(e){console.error(e);status("Unable to load destinations.json. Check that the file is uploaded and use GitHub Pages or Live Server.");}
 }
 start();
 

@@ -314,40 +314,43 @@
             <h2>Book Your El Nido Tour</h2>
             <p>Plan your next island adventure with us!</p>
 
-             <form id="bookingForm">
+            <form id="bookingForm">
+                <input type="text" name="name" placeholder="Full Name" aria-label="Full Name" required>
+                <input type="email" name="email" placeholder="Email Address" aria-label="Email Address" required>
+                <input type="tel" name="contact" placeholder="Contact Number" aria-label="Contact Number" required>
 
-              <input type="text" name="name"
-              placeholder="Full Name" required>
+                <label for="tourDate">Tour Date</label>
+                <input type="date" id="tourDate" name="date" required>
 
-              <input type="email" name="email"
-              placeholder="Email Address" required>
+                <select name="tour" aria-label="Tour Package" required>
+                    <option value="">-- Select Tour Package --</option>
+                    <option value="Tour A">Tour A - Lagoon Escape</option>
+                    <option value="Tour B">Tour B - Island Discovery</option>
+                    <option value="Tour C">Tour C - Coastal Adventure</option>
+                    <option value="Tour D">Tour D - Quiet Island Retreat</option>
+                </select>
 
-              <input type="tel" name="contact"
-              placeholder="Contact Number" required>
+                <select name="boat" id="boatType" aria-label="Boat Type" required>
+                    <option value="">-- Select Boat Type --</option>
+                    <option>Traditional Outrigger Filipino Boat</option>
+                    <option>Premium 2-Deck Boat</option>
+                    <option>Speedboat Island Hopping</option>
+                    <option>Catamaran Boat</option>
+                </select>
 
-    <label>Tour Date</label>
-    <input type="date" name="date" required>
+                <input type="number" name="guests" placeholder="Number of Guests" aria-label="Number of Guests" min="1" required>
+                <textarea name="message" rows="4" placeholder="Message or Special Request" aria-label="Message or Special Request"></textarea>
 
-    <select name="tour" required>
-      <option value="">-- Select Tour Package --</option>
-      <option value="Tour A">Tour A - Lagoon Escape</option>
-      <option value="Tour B">Tour B - Island Discovery</option>
-      <option value="Tour C">Tour C - Coastal Adventure</option>
-      <option value="Tour D">Tour D - Quiet Island Retreat</option>
-    </select>
+                <label style="display:flex;align-items:flex-start;gap:10px;font-weight:normal;">
+                    <input type="checkbox" name="terms" required style="width:auto;margin-top:5px;accent-color:#087e83;flex-shrink:0;">
+                    <span>I have read and agree to the <a href="webpage/terms.html#terms" target="_blank" rel="noopener" style="color:#087e83;">Terms and Conditions</a> and acknowledge the <a href="webpage/terms.html#privacy" target="_blank" rel="noopener" style="color:#087e83;">Privacy Policy</a>.</span>
+                </label>
 
-    <input type="number" name="guests"
-      placeholder="Number of Guests" min="1" required>
-
-    <textarea name="message" rows="4"
-      placeholder="Message or Special Request"></textarea>
-
-    <button type="submit">Submit Booking</button>
-
-  </form>
-
-  <p id="bookingStatus" role="status"></p>
-</section>
+                <p style="font-size:13px;color:#52676a;">Your tour plan is subject to availability and payment confirmation. Contact your tour operator for verified payment instructions. No payment is collected through this form.</p>
+                <button type="submit">Submit Booking</button>
+            </form>
+            <p id="bookingStatus" role="status"></p>
+        </section>
 
         <section id="gallery">
             <span class="eyebrow">
@@ -371,12 +374,25 @@
             <p>Email: MariaElijahJuana@gmail.com</p>
             <p>Phone: +63 9637055951</p>
             <p>El Nido, Palawan, Philippines</p>
+            <!-- Social media -->
+            <h3 class="social-heading">Connect With Us</h3>
+            <div class="social-icons">
+                <a href="https://www.facebook.com/Summy.002" target="_blank" rel="noopener noreferrer" aria-label="Facebook (platform homepage)">
+                    <img src="images/icon/facebook.jpeg" alt="Facebook">
+                </a>
+                <a href="https://mail.google.com/mail/u/0/#inbox" aria-label="Send an email">
+                    <img src="images/icon/gmail.jpeg" alt="Gmail">
+                </a>
+                <a href="https://www.instagram.com/samsummyyy/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (platform homepage)">
+                    <img src="images/icon/instagram.jpeg" alt="Instagram">
+                </a>
+            </div>
         </section>
     </main>
 
     <footer>
         <p> &copy; 2026 El Nido Tours |Sum | All Rights Reserved.</p>
-        <a href="webpage/terms.html">Privacy Policy & Terms</a>
+        <a href="webpage/terms.html">Privacy Policy &amp; Terms</a>
     </footer>
 
     <template id="destinationCarousel">

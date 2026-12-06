@@ -57,7 +57,28 @@
       background: #edf5f4;
       color: #123e49;
     }
-    .demo-note { font-size: 13px; }
+    .payment-status {
+      display: inline-block;
+      padding: 7px 14px;
+      background: #fff3d9;
+      color: #815c19;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .payment-info {
+      margin: 24px 0;
+      padding: 18px;
+      border-radius: 12px;
+      background: #edf5f4;
+    }
+    .payment-info h2 {
+      margin: 0 0 8px;
+      font: 600 19px "Segoe UI", Arial, sans-serif;
+      color: #123e49;
+    }
+    .payment-info p { margin: 8px 0; }
+    .payment-note { font-size: 13px; }
   </style>
 </head>
 <body>
@@ -66,9 +87,16 @@
     <div class="success-icon" aria-hidden="true">✓</div>
     <p>EL NIDO TOURS · PALAWAN</p>
     <h1>Thank You for Booking!</h1>
-    <p>Your tour plan has been successfully saved.</p>
-    <p>Get ready to explore the beauty of El Nido!</p>
-    <p class="demo-note">This is a demo booking only. No actual reservation or payment has been made.</p>
+    <p>Your booking details have been successfully saved.</p>
+    <span class="payment-status">Payment Pending</span>
+    <div class="payment-info">
+      <h2>Next Step: Complete Your Payment</h2>
+      <p>Please check your email inbox for payment instructions once they are sent to continue the payment process.</p>
+      <p class="payment-note">If you cannot find the email, please check your spam or junk folder.</p>
+    </div>
+    <p>Your reservation will be confirmed once payment and availability have been verified.</p>
+    <p class="payment-note">Online payment and automatic email delivery are not yet available.</p>
+    <p>We look forward to welcoming you to El Nido!</p>
     <div class="thank-you-actions">
       <a href="../index.html">Back to Home</a>
       <a href="../index.html#booking">Book Another Tour</a>
