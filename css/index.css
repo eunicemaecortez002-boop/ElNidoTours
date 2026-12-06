@@ -1,0 +1,997 @@
+/* Color palette */
+:root {
+    --navy: #123e49;
+    --ocean: #087e83;
+    --sand: #f5f0e5;
+    --orange: #ed9d56;
+    --white: #ffffff;
+    --text: #263e44;
+}
+
+/* Global styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--white);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+section {
+    padding: 70px 5%;
+    text-align: center;
+}
+
+h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 500;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+a {
+    text-decoration: none;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--ocean);
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 2.4px;
+    margin-bottom: 12px;
+}
+
+/* Navigation bar */
+.site-header {
+    background: var(--white);
+    color: var(--navy);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 15px 5%;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 12px rgba(18, 62, 73, 0.08);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1;
+    color: var(--navy);
+}
+
+.logo small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 6px;
+}
+
+.brand-mark {
+    font-size: 38px;
+    color: var(--ocean);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: clamp(10px, 2vw, 26px);
+}
+
+nav a {
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--ocean);
+}
+
+/* Buttons */
+.button,
+button {
+    display: inline-block;
+    background: var(--ocean);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+}
+
+button:hover,
+.button:hover {
+    filter: brightness(0.9);
+    transform: translateY(-2px);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 3px;
+}
+
+.site-header .nav-book {
+    background: var(--navy);
+    color: var(--white);
+    font-size: 14px;
+}
+
+/* Video banner */
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 80px 8%;
+    background: var(--navy);
+    color: var(--white);
+    text-align: left;
+}
+
+/* Background video */
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Video overlay */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(6, 35, 45, 0.85) 0%,
+        rgba(6, 35, 45, 0.55) 45%,
+        rgba(6, 35, 45, 0.15) 100%
+    );
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Homepage content */
+.hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+}
+
+.hero .eyebrow {
+    color: #edbd8b;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(50px, 7.5vw, 95px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin: 15px 0 25px;
+}
+
+.hero p {
+    max-width: 570px;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.hero-actions .button {
+    padding: 15px 25px;
+}
+
+.hero .accent {
+    background: var(--orange);
+    color: var(--navy);
+}
+
+.hero .outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--white);
+}
+
+.hero .outline:hover {
+    background: var(--white);
+    color: var(--navy);
+}
+
+/* Quick information strip */
+.quick-strip {
+    background: var(--navy);
+    color: var(--white);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 25px 5%;
+    text-align: center;
+}
+
+.quick-strip div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.quick-strip div:last-child {
+    border-right: none;
+}
+
+.quick-strip strong {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: normal;
+    color: #f3c08d;
+}
+
+.quick-strip span {
+    font-size: 14px;
+}
+
+/* About El Nido */
+.intro {
+    max-width: 1280px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    text-align: left;
+    padding: 85px 5%;
+}
+
+.intro-photo {
+    min-height: 380px;
+    border-radius: 90px 12px 12px 12px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(8, 126, 131, 0.1),
+            rgba(18, 62, 73, 0.2)
+        ),
+        url("../images/videoframe_7181.png");
+    background-color: #a3d5cf;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.intro-copy p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.text-link {
+    color: var(--ocean);
+    font-weight: 700;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+/* Island hopping tour packages */
+.packages {
+    background: var(--sand);
+    padding: 80px 5%;
+}
+
+.section-heading {
+    max-width: 750px;
+    margin: 0 auto 35px;
+}
+
+.package-grid {
+    max-width: 1300px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* Tour cards */
+.package-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 6px 20px rgba(24, 62, 73, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.package-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(24, 62, 73, 0.18);
+}
+
+.package-photo {
+    position: relative;
+    height: 210px;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-color: var(--ocean);
+}
+
+/* Default tour backgrounds */
+/* Photos from JSON */
+.package-photo.a {
+    background-image: linear-gradient(
+        135deg, #087e83, #123e49
+    );
+}
+
+.package-photo.b {
+    background-image: linear-gradient(
+        135deg, #b6753e, #123e49
+    );
+}
+
+.package-photo.c {
+    background-image: linear-gradient(
+        135deg, #4389ac, #123e49
+    );
+}
+
+.package-photo.d {
+    background-image: linear-gradient(
+        135deg, #86a88a, #123e49
+    );
+}
+
+/* Tour labels */
+.package-photo span {
+    position: absolute;
+    left: 15px;
+    bottom: 15px;
+    background: var(--white);
+    color: var(--navy);
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.package-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+}
+
+.package-body .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.package-body h3 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.package-body p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #52666b;
+}
+
+.package-explore {
+    width: 100%;
+    margin-top: auto;
+    background: var(--navy);
+    font-size: 14px;
+}
+
+.package-explore:hover {
+    background: var(--ocean);
+}
+
+.packages > p {
+    margin-top: 30px;
+    font-size: 13px;
+    color: #647579;
+}
+
+/* Tourist destinations */
+#spots {
+    background: var(--white);
+}
+
+.spots-container {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.spot-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid #dbe5e5;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: left;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.spot-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(18, 62, 73, 0.1);
+}
+
+.spot-card h3 {
+    color: var(--navy);
+    font-size: 20px;
+    margin: 12px 0 8px;
+}
+
+.spot-card p {
+    font-size: 14px;
+    color: #52666b;
+}
+
+.spot-card img,
+.gallery-photo {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.spot-card button {
+    width: 100%;
+    margin-top: auto;
+    font-size: 14px;
+}
+
+.placeholder {
+    height: 190px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(
+        135deg, #d2efeb, #b4dce4
+    );
+    color: var(--ocean);
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+/* Tour filters */
+.filters {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px auto;
+}
+
+.filters button {
+    background: var(--white);
+    color: var(--navy);
+    border: 1px solid #c2d5d6;
+}
+
+.filters button:hover {
+    background: var(--sand);
+}
+
+.filters button[aria-pressed="true"] {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+}
+
+/* Google Maps */
+#map {
+    background: #edf5f4;
+    padding: 80px 5%;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px auto;
+}
+
+input,
+select {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #c2d5d6;
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text);
+    font: inherit;
+}
+
+#searchInput {
+    width: min(450px, 100%);
+}
+
+input:focus,
+select:focus {
+    border-color: var(--ocean);
+}
+
+/* Map container */
+#googleMap {
+    width: 100%;
+    max-width: 1200px;
+    height: 520px;
+    margin: 25px auto;
+    background: #dcebe9;
+    border: 1px solid #c3d9d8;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(18, 62, 73, 0.1);
+}
+
+#status,
+#bookingStatus {
+    color: var(--ocean);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px;
+}
+
+.legend {
+    display: inline-block;
+    background: var(--white);
+    padding: 12px 20px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    color: var(--navy);
+    font-size: 14px;
+}
+
+/* Map popup */
+.popup {
+    max-width: 240px;
+    padding: 5px;
+    text-align: left;
+}
+.popup img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.popup h3 {
+    color: var(--navy);
+    font-size: 18px;
+    margin: 10px 0;
+}
+.popup p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+.popup a {
+    color: var(--ocean);
+    font-weight: 600;
+}
+
+/* Booking form */
+#booking {
+    background: var(--sand);
+}
+#bookingForm {
+    display: grid;
+    gap: 20px;
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 30px;
+    background: var(--white);
+    border-radius: 15px;
+    text-align: left;
+    box-shadow: 0 6px 20px rgba(18, 62, 73, 0.08);
+}
+#bookingForm label {
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+}
+#bookingForm input,
+#bookingForm select {
+    width: 100%;
+    font-weight: normal;
+}
+#bookingForm button {
+    width: 100%;
+    background: var(--navy);
+    padding: 15px;
+}
+#bookingForm button:hover {
+    background: var(--ocean);
+}
+
+/* Destination gallery */
+#gallery {
+    background: var(--white);
+}
+#gallery .spot-card {
+    padding: 0;
+    overflow: hidden;
+}
+#gallery .spot-card img {
+    height: 230px;
+    border-radius: 0;
+    transition: transform 0.4s;
+}
+#gallery .spot-card img:hover {
+    transform: scale(1.04);
+}
+#gallery .spot-card h3 {
+    font-size: 17px;
+    text-align: center;
+    padding: 10px;
+}
+#gallery .placeholder {
+    border-radius: 0;
+    height: 230px;
+}
+
+/* Contact */
+#contact {
+    background: #edf5f4;
+}
+#contact p {
+    font-size: 16px;
+    color: var(--text);
+}
+
+footer {
+    background: var(--navy);
+    color: var(--white);
+    padding: 35px 20px;
+    text-align: center;
+}
+footer p {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+footer a {
+    color: #a8e8e2;
+    font-size: 13px;
+}
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Tablet layout */
+@media screen and (max-width: 1000px) {
+    .site-header nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+    .package-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .hero {
+        min-height: 75vh;
+    }
+    .intro {
+        gap: 30px;
+    }
+}
+
+/* Mobile layout */
+@media screen and (max-width: 600px) {
+    html {
+        scroll-padding-top: 15px;
+    }
+    .site-header {
+        position: static;
+        padding: 15px;
+    }
+    .logo {
+        font-size: 18px;
+    }
+    .brand-mark {
+        font-size: 30px;
+    }
+    nav {
+        gap: 12px;
+    }
+    nav a {
+        font-size: 12px;
+    }
+    .site-header .nav-book {
+        font-size: 12px;
+    }
+    section {
+        padding: 40px 15px;
+    }
+    .hero {
+        min-height: 75vh;
+        padding: 50px 20px;
+    }
+    .hero h1 {
+        font-size: 45px;
+        letter-spacing: -1px;
+    }
+    .hero p {
+        font-size: 16px;
+    }
+    .hero .eyebrow {
+        font-size: 11px;
+    }
+    .hero-actions .button {
+        width: 100%;
+        text-align: center;
+        font-size: 14px;
+    }
+    .quick-strip {
+        padding: 18px 8px;
+    }
+    .quick-strip div {
+        flex-direction: column;
+        gap: 3px;
+    }
+    .quick-strip strong {
+        font-size: 30px;
+    }
+    .quick-strip span {
+        font-size: 11px;
+    }
+    .intro {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 40px 15px;
+    }
+    .intro-photo {
+        min-height: 250px;
+    }
+    .packages {
+        padding: 40px 15px;
+    }
+    .package-grid {
+        grid-template-columns: 1fr;
+    }
+    .spots-container {
+        grid-template-columns: 1fr;
+    }
+    #map {
+        padding: 40px 15px;
+    }
+    #googleMap {
+        height: 380px;
+    }
+    #searchInput {
+        width: 100%;
+    }
+    .search-container button {
+        width: 100%;
+    }
+    #bookingForm {
+        padding: 20px;
+    }
+    .legend {
+        font-size: 12px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+    .hero-video {
+        display: none;
+    }
+    .hero {
+        background: var(--navy);
+    }
+}
+
+/* Boat options */
+#boats {
+    background: var(--sand);
+}
+#boatList .spot-card img {
+    height: 210px;
+}
+#travel-info {
+    background: #edf5f4;
+}
+
+/* Tour highlights */
+.package-highlights {
+    padding-left: 20px;
+    margin: 0 0 18px;
+    font-size: 14px;
+}
+
+/* Moments at sea */
+.moments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+    max-width: 1200px;
+    margin: 25px auto 45px;
+}
+.moments-grid img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Destination carousel */
+.destination-carousel {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #edf5f4;
+}
+.spot-card .carousel-enlarge {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    cursor: zoom-in;
+}
+.spot-card .carousel-enlarge:hover {
+    transform: none;
+    filter: none;
+}
+.spot-card .carousel-image,
+#gallery .spot-card .carousel-image {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 0;
+}
+.carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px;
+}
+.spot-card .carousel-controls button,
+#photoViewer .carousel-controls button {
+    width: 38px;
+    height: 38px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+}
+.carousel-count,
+#viewerCount {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+}
+.carousel-controls button:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+/* Full-size photo viewer */
+#photoViewer {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(900px, 94%);
+    max-height: 90vh;
+    overflow: auto;
+    padding: 20px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--white);
+    color: var(--navy);
+}
+#photoViewer::backdrop {
+    background: rgba(0, 0, 0, .82);
+}
+#photoTitle {
+    padding: 0 45px 12px 0;
+}
+#closePhoto {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+}
+#fullPhoto {
+    display: block;
+    width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+    background: #edf5f4;
+    border-radius: 8px;
+}
+@media (max-width: 600px) {
+    .moments-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .spot-card .carousel-image,
+    #gallery .spot-card .carousel-image {
+        height: 200px;
+    }
+    #photoViewer {
+        padding: 12px;
+    }
+}

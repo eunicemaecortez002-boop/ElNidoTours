@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You | El Nido Tours</title>
+  <link rel="stylesheet" href="../css/index.css">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #d6eeeb, #f5f0e5);
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    .thank-you-card {
+      width: min(540px, 92%);
+      padding: 40px 25px;
+      background: white;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 35px #123e4920;
+    }
+    .success-icon {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      background: #087e83;
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 38px;
+    }
+    .thank-you-card h1 {
+      color: #123e49;
+      font-size: clamp(26px, 5vw, 38px);
+      line-height: 1.2;
+    }
+    .thank-you-card p { color: #52676a; }
+    .thank-you-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .thank-you-actions a {
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      background: #087e83;
+      color: white;
+    }
+    .thank-you-actions a:last-child {
+      background: #edf5f4;
+      color: #123e49;
+    }
+    .demo-note { font-size: 13px; }
+  </style>
+</head>
+<body>
+  <!-- Booking confirmation -->
+  <main class="thank-you-card">
+    <div class="success-icon" aria-hidden="true">✓</div>
+    <p>EL NIDO TOURS · PALAWAN</p>
+    <h1>Thank You for Booking!</h1>
+    <p>Your tour plan has been successfully saved.</p>
+    <p>Get ready to explore the beauty of El Nido!</p>
+    <p class="demo-note">This is a demo booking only. No actual reservation or payment has been made.</p>
+    <div class="thank-you-actions">
+      <a href="../index.html">Back to Home</a>
+      <a href="../index.html#booking">Book Another Tour</a>
+    </div>
+  </main>
+</body>
+</html>

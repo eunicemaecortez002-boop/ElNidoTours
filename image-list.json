@@ -1,0 +1,18 @@
+{
+    "boats":  [
+                  "images/boat/catamaran boat.jpg",
+                  "images/boat/premium 2 deck boat.jpg",
+                  "images/boat/speedboat island hoping.jpg",
+                  "images/boat/traditional outrigger filipino boat.jpg"
+              ],
+    "moments":  [
+                    "images/moments/moment1.png",
+                    "images/moments/moment2.png",
+                    "images/moments/moment3.png",
+                    "images/moments/moment4.png",
+                    "images/moments/moment5.png",
+                    "images/moments/moment6.png",
+                    "images/moments/moment7.png",
+                    "images/moments/moment8.png"
+                ]
+}
